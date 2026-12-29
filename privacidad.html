@@ -44,9 +44,10 @@
     p,li{font-size:16px;color:var(--fg2);line-height:1.7}
     a{color:var(--lime)}
     .nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:900;width:calc(100% - 40px);max-width:1080px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:9px 9px 9px 18px;border:1px solid var(--line2);border-radius:3px;background:rgba(8,11,15,.72);backdrop-filter:blur(20px) saturate(140%)}
-    .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.14em;font-variation-settings:'wdth' 96}
-    .brand-mk{width:22px;height:22px;flex:none}
-    .nav-links{display:flex;gap:26px}
+    .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.14em;font-variation-settings:'wdth' 96;color:var(--fg)}
+    .brand-mk{width:22px;height:22px;flex:none;transition:transform .6s var(--ease)}
+    .brand:hover .brand-mk{transform:rotate(90deg)}
+    .nav-links{display:flex;gap:22px}
     .nav-links a{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3);padding:4px 0;position:relative}
     .nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--lime);transition:width .3s var(--ease)}
     .nav-links a:hover{color:var(--fg)}
@@ -76,7 +77,12 @@
     .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
     .foot-col a{font-size:15px;color:var(--fg2)}
     .foot-legal{margin-top:28px;padding-top:16px;border-top:1px solid var(--line2);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
-    @media (max-width: 860px){
+    @media (max-width: 1080px){
+      .nav-links{gap:14px}
+      .nav-links a{font-size:10px;letter-spacing:.1em}
+      .nav-cta{font-size:12px;padding:10px 13px}
+    }
+    @media (max-width: 930px){
       .nav-links{display:none}
       .nav-cta{display:none}
       .foot-top{grid-template-columns:1fr;gap:24px}
@@ -100,10 +106,12 @@
     <nav class="nav-links" aria-label="Secciones del sitio">
       <a href="index.html#como-funciona">Cómo funciona</a>
       <a href="index.html#casos">Qué ordenamos</a>
+      <a href="index.html#para-quien">Para quién</a>
       <a href="index.html#proceso">Cómo arrancamos</a>
+      <a href="caso.html">Demo</a>
       <a href="index.html#faq">FAQ</a>
     </nav>
-    <a href="index.html#diagnostico" class="nav-cta">Agendá tu llamada inicial</a>
+    <a href="https://wa.me/5493512528373?text=Hola%2C%20vi%20la%20web%20de%20Metteoro%20y%20quiero%20contarte%20sobre%20un%20proceso%20que%20quiero%20ordenar." class="nav-cta" target="_blank" rel="noopener">Escribime por WhatsApp</a>
   </header>
 
   <main class="page-shell">
@@ -159,7 +167,7 @@
             <p>Conservamos la información solo durante el tiempo necesario para cumplir con los fines indicados o según lo exija la normativa vigente. Cuando ya no sea necesaria, la eliminamos o anonimizamos.</p>
 
             <h2>7. Tus derechos</h2>
-            <p>Podés solicitar acceso, corrección, actualización o eliminación de tus datos personales, así como oponerte a ciertos tratamientos. Para hacerlo, escribinos a <a href="mailto:metteoro.contacto@gmail.com">metteoro.contacto@gmail.com</a>. Si así lo corresponde, también podés iniciar un reclamo ante la autoridad de control competente.</p>
+            <p>Podés solicitar acceso, corrección, actualización o eliminación de tus datos personales, así como oponerte a ciertos tratamientos. Para hacerlo, escribinos por <a href="https://wa.me/5493512528373" target="_blank" rel="noopener">WhatsApp al +54 9 351 252 8373</a>. Si así lo corresponde, también podés iniciar un reclamo ante la autoridad de control competente.</p>
 
             <h2>8. Menores de edad</h2>
             <p>Nuestros servicios están orientados a negocios y profesionales. No recopilamos de manera consciente información de menores de edad.</p>
@@ -168,7 +176,7 @@
             <p>Podemos modificar esta política para reflejar cambios en el sitio, los servicios o la normativa aplicable. La versión vigente será publicada en esta página.</p>
 
             <h2>10. Contacto</h2>
-            <p>Si tenés dudas sobre esta política o sobre el tratamiento de tus datos, podés escribirnos a <a href="mailto:metteoro.contacto@gmail.com">metteoro.contacto@gmail.com</a>.</p>
+            <p>Si tenés dudas sobre esta política o sobre el tratamiento de tus datos, podés escribirnos por <a href="https://wa.me/5493512528373" target="_blank" rel="noopener">WhatsApp al +54 9 351 252 8373</a>.</p>
           </div>
 
           <div class="legal-note">METTEORO · Menos fricción operativa</div>
@@ -210,9 +218,8 @@
         <div class="foot-col">
           <h4>Contacto</h4>
           <ul>
-            <li><a href="mailto:metteoro.contacto@gmail.com">Email</a></li>
-            <li><a href="index.html#diagnostico">Solicitar llamada inicial</a></li>
-            <li><a href="index.html#diagnostico">Ubicación</a></li>
+            <li><a href="https://wa.me/5493512528373?text=Hola%2C%20vi%20la%20web%20de%20Metteoro%20y%20quiero%20contarte%20sobre%20un%20proceso%20que%20quiero%20ordenar." target="_blank" rel="noopener">Escribime por WhatsApp</a></li>
+            <li>Córdoba, Argentina</li>
           </ul>
         </div>
 

@@ -10,8 +10,7 @@ Diseñamos e implementamos workflows y agentes inteligentes que eliminan tareas 
 
 **Ubicación:** Córdoba, Argentina
 **Sitio web:** https://metteoro.com.ar
-**Contacto:** metteoro.contacto@gmail.com
-**WhatsApp:** +54 9 351 252-8373
+**Contacto:** WhatsApp +54 9 351 252-8373 — https://wa.me/5493512528373 (único canal de contacto)
 **Instagram:** [@metteoro_sistemas](https://www.instagram.com/metteoro_sistemas/)
 **TikTok:** [@metteoro.sistemas](https://www.tiktok.com/@metteoro.sistemas)
 **Trabajo:** remoto, con clientes de todo el país.
@@ -26,7 +25,13 @@ Diseñamos e implementamos workflows y agentes inteligentes que eliminan tareas 
 
 ## Enfoque
 
-No usamos IA porque suena bien: usamos la solución adecuada. Si los pasos son siempre los mismos, un workflow simple es más barato, predecible y confiable. Si el caso varía y hay que analizar y decidir, un agente con supervisión. Tus cuentas, tus datos y tu facturación quedan a tu nombre; nosotros implementamos y mantenemos.
+No usamos IA porque suena bien: usamos la solución adecuada. Si los pasos son siempre los mismos, un workflow simple es más barato, predecible y confiable. Si el proceso varía y hay que analizar y decidir, un agente con supervisión. Tus cuentas, tus datos y tu facturación quedan a tu nombre; nosotros implementamos y mantenemos.
+
+## Para quién
+
+- **PyMEs y equipos chicos** (principal): negocios donde varias personas atienden consultas, venden o coordinan tareas y nadie tiene tiempo de armar un sistema desde cero.
+- **Profesionales independientes:** quien atiende todo y necesita que nada quede sin respuesta ni seguimiento.
+- **Áreas puntuales de organizaciones más grandes:** ordenar un proceso sin embarcarse en un proyecto enorme.
 
 ## Qué ordenamos (recorridos)
 
@@ -35,23 +40,28 @@ No usamos IA porque suena bien: usamos la solución adecuada. Si los pasos son s
 - **Presupuestos que no se enfrían** (talleres, mueblerías, trabajo a medida): pedido → datos → cotización → seguimiento hasta que decide.
 - **Casos y documentos ordenados** (estudios, profesionales): consulta → datos → documentación → revisión humana.
 
+## Demo interactiva (Demo 1)
+
+La demo se puede recorrer en https://metteoro.com.ar/caso.html — un recorrido interactivo de siete escenas, paso a paso, que muestra cómo se vería un sistema simple para que ninguna consulta quede sin dueño: qué entra, qué decide el sistema, qué decide una persona y cómo se mantiene.
+Es una demo para mostrar el recorrido, no un caso de cliente real: no publicamos métricas, testimonios ni resultados que no existan.
+
 ## Cómo arrancamos (4 etapas)
 
-1. **Llamada inicial** — sin costo, 30 minutos. Entendemos tu operación y vemos si hay algo que valga la pena ordenar; si no lo hay, lo decimos. Salida: claridad.
-2. **Diagnóstico** — servicio pago (alcance y valor definidos antes de arrancar). Salida: mapa de oportunidades priorizado + plan.
-3. **Implementación** — la solución más simple que funcione, sobre las herramientas del cliente, con pruebas y documentación. Salida: proceso andando.
-4. **Mantenimiento** — monitoreo, ajustes y mejoras continuas. Salida: sistema que no se degrada.
+1. **Llamada inicial** - sin costo, 30 minutos. Entendemos tu operación y vemos si hay algo que valga la pena ordenar; si no lo hay, lo decimos. Salida: claridad.
+2. **Diagnóstico** - servicio pago (alcance y valor definidos antes de arrancar). Salida: mapa de oportunidades priorizado + plan.
+3. **Implementación** - la solución más simple que funcione, sobre las herramientas del cliente, con pruebas y documentación. Salida: proceso andando.
+4. **Mantenimiento** - monitoreo, ajustes y mejoras continuas. Salida: sistema que no se degrada.
 
 ## Cómo contactar
 
-- **Llamada inicial sin costo:** https://metteoro.com.ar/#diagnostico (formulario) o WhatsApp https://wa.me/5493512528373
-- **Email:** metteoro.contacto@gmail.com
+- **Único canal:** WhatsApp https://wa.me/5493512528373 — escribinos y te responde Matteo.
+- **Qué escribir:** contanos cómo funciona tu operación hoy y qué te está costando tiempo. Coordinamos una llamada inicial de 30 minutos, sin costo y sin compromiso.
 - **Respuesta:** en menos de 24hs hábiles.
 
 ## Preguntas frecuentes
 
 ### ¿Necesito cambiar las herramientas que ya uso?
-No necesariamente. La mayoría de las soluciones se integran con las herramientas que ya forman parte de tu operación.
+No necesariamente. La mayoría de las soluciones se integran con las herramientas que ya forman parte de tu operación. El objetivo es mejorar procesos, no obligarte a empezar desde cero.
 
 ### ¿Mi empresa es demasiado pequeña para automatizar?
 No. Muchas veces los mayores beneficios aparecen en equipos pequeños, donde las tareas manuales consumen una parte importante del tiempo disponible.
@@ -60,27 +70,30 @@ No. Muchas veces los mayores beneficios aparecen en equipos pequeños, donde las
 No. En muchos casos un flujo de trabajo bien diseñado resuelve el problema de forma más simple y económica. Utilizamos IA únicamente cuando aporta valor real.
 
 ### ¿Me van a vender un chatbot?
-No: un sistema. El chatbot es una herramienta, no la solución. Diseñamos el recorrido completo: registrar lo que entra, responder lo simple, avisar lo que necesita una persona y seguir cada caso.
+No: un sistema. El chatbot es una herramienta, no la solución. Lo que diseñamos es el recorrido completo: registrar lo que entra, responder lo simple, avisar lo que necesita una persona y seguir cada caso. La IA aparece solo donde aporta; muchas veces un flujo simple resuelve más y se rompe menos. El recorrido completo se ve en la demo interactiva: https://metteoro.com.ar/caso.html
 
 ### ¿Cuánto tiempo demora una implementación?
-Depende de la complejidad del proceso. Algunas mejoras pueden implementarse en pocos días; sistemas más amplios requieren varias semanas.
+Depende de la complejidad del proceso. Algunas mejoras pueden implementarse en pocos días, mientras que sistemas más amplios requieren varias semanas.
 
 ### ¿La información de mi empresa está protegida?
-Sí. Trabajamos con buenas prácticas de seguridad y privacidad, y todo queda documentado. Tus cuentas, tus datos y tu facturación quedan a tu nombre.
+Sí. Trabajamos con buenas prácticas de seguridad y privacidad, y todo queda documentado. Tus cuentas, tus datos y tu facturación quedan a tu nombre: nosotros implementamos y mantenemos.
 
-### ¿Tienen casos para mostrar?
-Todavía no, y no inventamos: preferimos no publicar métricas ni testimonios que no existan. Lo que podemos hacer es mostrarte, sobre tu operación real, dónde está el tiempo perdido.
+### ¿Tienen clientes o resultados para mostrar?
+Todavía no, y no inventamos: preferimos no publicar métricas ni testimonios que no existan. Lo que sí podés ver hoy es una demo interactiva de punta a punta: siete escenas que muestran cómo se ordena una consulta, con reglas y límites explícitos (https://metteoro.com.ar/caso.html). Y sobre tu operación real, el diagnóstico muestra dónde está el tiempo perdido.
 
 ### ¿Cuánto cuesta empezar?
-La llamada inicial es sin costo. Si hay oportunidad, el siguiente paso es el diagnóstico, un servicio con alcance y valor definidos antes de arrancar. Nunca cotizamos a ciegas ni hay costos ocultos.
+La llamada inicial es sin costo: es una conversación de 30 minutos para entender tu operación y ver si hay algo que valga la pena. Si hay oportunidad, el siguiente paso es el diagnóstico: un servicio con alcance y valor definidos antes de arrancar. Nunca cotizamos a ciegas ni hay costos ocultos.
 
 ## Enlaces
 
 - [Sitio principal](https://metteoro.com.ar/)
 - [Cómo funciona](https://metteoro.com.ar/#como-funciona)
 - [Qué ordenamos](https://metteoro.com.ar/#casos)
+- [Para quién](https://metteoro.com.ar/#para-quien)
 - [Cómo arrancamos](https://metteoro.com.ar/#proceso)
+- [Demo interactiva (Demo 1)](https://metteoro.com.ar/caso.html)
+- [Quién está detrás](https://metteoro.com.ar/#sobre-mi)
 - [Preguntas frecuentes](https://metteoro.com.ar/#faq)
-- [Llamada inicial sin costo](https://metteoro.com.ar/#diagnostico)
+- [Contacto (WhatsApp)](https://wa.me/5493512528373)
 - [Política de privacidad](https://metteoro.com.ar/privacidad.html)
 - [Términos y condiciones](https://metteoro.com.ar/terminos.html)

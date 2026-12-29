@@ -89,7 +89,6 @@
     {
       "@type": "ContactPoint",
       "contactType": "customer service",
-      "email": "metteoro.contacto@gmail.com",
       "telephone": "+54-9-351-252-8373",
       "availableLanguage": ["Spanish"],
       "url": "https://wa.me/5493512528373"
@@ -228,7 +227,7 @@
       "name": "¿Me van a vender un chatbot?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No: un sistema. El chatbot es una herramienta, no la solución. Lo que diseñamos es el recorrido completo: registrar lo que entra, responder lo simple, avisar lo que necesita una persona y seguir cada caso. La IA aparece solo donde aporta; muchas veces un flujo simple resuelve más y se rompe menos."
+        "text": "No: un sistema. El chatbot es una herramienta, no la solución. Lo que diseñamos es el recorrido completo: registrar lo que entra, responder lo simple, avisar lo que necesita una persona y seguir cada caso. La IA aparece solo donde aporta; muchas veces un flujo simple resuelve más y se rompe menos. El recorrido completo se ve en la demo interactiva."
       }
     },
     {
@@ -249,10 +248,10 @@
     },
     {
       "@type": "Question",
-      "name": "¿Tienen casos para mostrar?",
+      "name": "¿Tienen clientes o resultados para mostrar?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Todavía no, y no inventamos: preferimos no publicar métricas ni testimonios que no existan. Lo que sí podemos hacer es mostrarte, sobre tu operación real, dónde está el tiempo perdido. Ese es el trabajo del diagnóstico."
+        "text": "Todavía no, y no inventamos: preferimos no publicar métricas ni testimonios que no existan. Lo que sí podés ver hoy es una demo interactiva de punta a punta: siete escenas que muestran cómo se ordena una consulta, con reglas y límites explícitos. Y sobre tu operación real, el diagnóstico muestra dónde está el tiempo perdido."
       }
     },
     {
@@ -351,7 +350,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style>
 /* ============================================================
    METTEORO — tokens
@@ -987,6 +985,131 @@ a.ct-val:hover{color:var(--lime)}
   .rv,.stg>*{opacity:1!important;transform:none!important}
   html{scroll-behavior:auto}
 }
+
+/* ============================================================
+   INTEGRACIÓN: Demo + Para quién + Quién está detrás (preview local)
+   ============================================================ */
+.inline-link{color:var(--lime);border-bottom:1px solid var(--limeb);padding-bottom:1px;transition:.3s var(--ease)}
+.inline-link:hover{border-bottom-color:var(--lime)}
+
+/* Para quién */
+.aud-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2)}
+.aud-card{background:var(--ink);padding:36px 30px 34px;position:relative;overflow:hidden;transition:background .55s var(--ease)}
+.aud-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--lime);
+  transform:scaleY(0);transform-origin:top;transition:transform .5s var(--ease)}
+.aud-card:hover{background:var(--panel)}
+.aud-card:hover::before{transform:scaleY(1)}
+.aud-card.featured{background:linear-gradient(180deg,rgba(200,255,77,.045),rgba(200,255,77,0) 58%),var(--ink)}
+.aud-label{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--lime);border:1px solid var(--limeb);background:var(--limed);
+  border-radius:2px;padding:5px 10px;margin-bottom:18px}
+.aud-card h3{font-size:23px;margin-bottom:12px;font-variation-settings:'wdth' 102}
+.aud-card p{font-size:14.5px;color:var(--fg2);line-height:1.6}
+.fit-note{margin-top:22px;display:flex;align-items:flex-start;gap:14px;border:1px solid var(--line);
+  border-radius:3px;background:rgba(255,255,255,.02);padding:20px 24px;font-size:14px;color:var(--fg2);line-height:1.62}
+.fit-note svg{width:17px;height:17px;flex:none;margin-top:3px;stroke:var(--lime);fill:none;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round}
+.fit-note strong{color:var(--fg);font-weight:600}
+
+/* Demo */
+.demo-teaser{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--line2);
+  border:1px solid var(--line2)}
+.demo-copy{background:var(--ink);padding:38px 34px;display:flex;flex-direction:column;align-items:flex-start;
+  gap:20px;justify-content:center}
+.demo-badges{display:flex;flex-wrap:wrap;gap:8px}
+.demo-badge{display:inline-flex;align-items:center;font-family:var(--mono);font-size:9.5px;font-weight:500;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--fg2);border:1px solid var(--line);border-radius:2px;
+  padding:6px 11px;background:rgba(255,255,255,.02)}
+.demo-badge.lime{color:var(--lime);border-color:var(--limeb);background:var(--limed)}
+.demo-note{font-family:var(--mono);font-size:10px;letter-spacing:.08em;line-height:1.7;color:var(--fg3);max-width:42ch}
+.demo-preview{background:linear-gradient(160deg,rgba(200,255,77,.05),rgba(200,255,77,0) 55%),var(--panel);
+  padding:26px 26px 22px;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden}
+.demo-preview::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--limeb),transparent)}
+.dp-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;
+  margin-bottom:12px;border-bottom:1px solid var(--line2);font-family:var(--mono);font-size:10px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+.dp-count{color:var(--lime)}
+.dp-step{display:flex;align-items:center;gap:13px;padding:10px 12px;border:1px solid transparent;border-radius:2px;
+  font-size:13.5px;color:var(--fg3);transition:.35s var(--ease)}
+.dp-step.active{color:var(--fg);border-color:var(--line);background:rgba(255,255,255,.025)}
+.dp-n{width:22px;height:22px;flex:none;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line2);border-radius:50%;font-family:var(--mono);font-size:9px;color:var(--fg3)}
+.dp-step.active .dp-n{color:var(--lime);border-color:var(--limeb);background:var(--limed)}
+.dp-step svg{width:14px;height:14px;margin-left:auto;stroke:var(--lime);fill:none;stroke-width:2;flex:none}
+.dp-bar{display:flex;gap:4px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line2)}
+.dp-bar span{flex:1;height:2px;background:rgba(255,255,255,.1)}
+.dp-bar span.on{background:var(--lime)}
+
+/* Quién está detrás */
+.about-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:1px;background:var(--line2);
+  border:1px solid var(--line2)}
+.about-mark{background:radial-gradient(circle at 32% 22%,rgba(200,255,77,.11),transparent 62%),var(--panel);
+  min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  position:relative;overflow:hidden}
+.about-mark span{font-family:var(--display);font-weight:800;font-size:clamp(84px,11vw,150px);line-height:1;
+  color:var(--lime);letter-spacing:-.04em;text-shadow:0 0 60px rgba(200,255,77,.22)}
+.about-mark i{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--fg3)}
+.about-copy{background:var(--ink);padding:40px 38px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.about-meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.about-copy p{font-size:15.5px;color:var(--fg2);line-height:1.68;max-width:62ch}
+
+/* nav más ancho para 6 enlaces */
+.nav-links{gap:20px}
+@media (max-width:1180px) and (min-width:901px){
+  .nav-links{gap:13px}
+  .nav-links a{font-size:10px;letter-spacing:.1em}
+  .nav-cta{font-size:12px;padding:10px 13px}
+}
+
+/* footer con 4 columnas */
+.foot-top{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media (max-width:1180px){
+  .foot-top{grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,.7fr) minmax(0,.7fr);gap:26px}
+}
+@media (max-width:900px){
+  .foot-top{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+  .foot-brand{grid-column:1/-1}
+}
+@media (max-width:680px){
+  .aud-grid{grid-template-columns:1fr}
+  .aud-card{padding:28px 22px}
+  .fit-note{padding:18px 18px}
+  .demo-teaser{grid-template-columns:1fr}
+  .demo-copy{padding:28px 22px}
+  .demo-preview{padding:22px 18px 18px}
+  .about-grid{grid-template-columns:1fr}
+  .about-mark{min-height:200px}
+  .about-copy{padding:28px 22px}
+  .foot-top{grid-template-columns:1fr;gap:30px}
+}
+
+/* ============================================================
+   CONTACTO: ÚNICO CANAL WHATSAPP (preview local)
+   ============================================================ */
+.ct-card-wpp{background:linear-gradient(90deg,rgba(200,255,77,.06),rgba(200,255,77,0) 70%),rgba(9,12,16,.72)}
+.ct-card-wpp .ct-ico{border-color:var(--limeb);background:var(--limed);color:var(--lime)}
+.wpp-box{margin:0;text-align:center;border:1px solid var(--line);border-radius:3px;background:rgba(9,12,16,.72);
+  backdrop-filter:blur(8px);padding:36px 30px 30px;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;align-self:stretch}
+.wpp-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--limeb),transparent)}
+.wpp-ico{width:46px;height:46px;border-radius:50%;border:1px solid var(--limeb);background:rgba(200,255,77,.08);
+  display:flex;align-items:center;justify-content:center;color:var(--lime)}
+.wpp-ico svg{width:23px;height:23px;fill:currentColor}
+.wpp-box h3{font-size:clamp(22px,2.2vw,28px);font-variation-settings:'wdth' 102}
+.wpp-box p{font-size:15px;color:var(--fg2);max-width:46ch;line-height:1.62}
+.wpp-box .btn-1{margin-top:4px;padding:16px 30px}
+.wpp-box .wpp-note{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--fg3);line-height:1.7;max-width:40ch}
+@media (max-width:680px){
+  .wpp-box{padding:28px 20px 24px}
+  .wpp-box .btn-1{width:100%;justify-content:center}
+}
+
+/* iconos WhatsApp (glifo) */
+.ct-ico svg.wa{width:20px;height:20px}
+.btn svg.wa-btn{width:17px;height:17px}
 </style>
 </head>
 <body>
@@ -1006,18 +1129,22 @@ a.ct-val:hover{color:var(--lime)}
   <div class="nav-links">
     <a href="#como-funciona">Cómo funciona</a>
     <a href="#casos">Qué ordenamos</a>
+    <a href="#para-quien">Para quién</a>
     <a href="#proceso">Cómo arrancamos</a>
+    <a href="caso.html">Demo</a>
     <a href="#faq">FAQ</a>
   </div>
-  <a href="#diagnostico" class="nav-cta" data-book>Agendá tu llamada inicial</a>
+  <a href="https://wa.me/5493512528373?text=Hola%2C%20vi%20la%20web%20de%20Metteoro%20y%20quiero%20contarte%20sobre%20un%20proceso%20que%20quiero%20ordenar." class="nav-cta" target="_blank" rel="noopener" data-book>Escribime por WhatsApp</a>
   <button class="nav-burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
 </nav>
 <div class="mobile-panel" id="mpanel">
   <a href="#como-funciona">Cómo funciona</a>
   <a href="#casos">Qué ordenamos</a>
+  <a href="#para-quien">Para quién</a>
   <a href="#proceso">Cómo arrancamos</a>
+  <a href="caso.html">Demo</a>
   <a href="#faq">Preguntas frecuentes</a>
-  <a href="#diagnostico">Agendá tu llamada inicial</a>
+  <a href="https://wa.me/5493512528373?text=Hola%2C%20vi%20la%20web%20de%20Metteoro%20y%20quiero%20contarte%20sobre%20un%20proceso%20que%20quiero%20ordenar." target="_blank" rel="noopener">Escribime por WhatsApp</a>
 </div>
 
 <section class="hero" id="inicio">
@@ -1027,8 +1154,8 @@ a.ct-val:hover{color:var(--lime)}
       <h1 class="h-xl">Recuperá horas de trabajo cada semana <span class="mark"><span>sin contratar</span></span> más personas.</h1>
       <p class="lead">Eliminamos tareas repetitivas y hacemos que ninguna consulta quede sin seguimiento: el sistema registra, avisa y sigue cada caso, sobre las herramientas que ya usás.</p>
       <div class="cta-row">
-        <a href="#diagnostico" class="btn btn-1" data-book>Agendá tu llamada inicial
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m0 0-5-5m5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="https://wa.me/5493512528373?text=Hola%2C%20vi%20la%20web%20de%20Metteoro%20y%20quiero%20contarte%20sobre%20un%20proceso%20que%20quiero%20ordenar." class="btn btn-1" target="_blank" rel="noopener" data-book>Escribime por WhatsApp
+          <svg class="wa-btn" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
         <a href="#como-funciona" class="btn btn-2">Ver cómo funciona
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14m0 0-5-5m5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
@@ -1080,7 +1207,7 @@ a.ct-val:hover{color:var(--lime)}
         <!-- WhatsApp -->
         <g class="chaos-node">
           <rect x="42" y="84" width="106" height="44" rx="2" fill="rgba(255,92,72,.07)" stroke="rgba(255,92,72,.36)"/>
-          <path d="M60 100a10 10 0 1 0-3.6 7.7L56 114l6.6-1.4A10 10 0 0 0 60 100Z" fill="none" stroke="rgba(255,92,72,.8)" stroke-width="1.2"/>
+          <path transform="translate(47 92) scale(0.68)" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="rgba(255,92,72,.8)"/>
           <text x="76" y="103" font-family="IBM Plex Mono, monospace" font-size="9" fill="rgba(242,245,244,.72)">WhatsApp</text>
           <text x="76" y="116" font-family="IBM Plex Mono, monospace" font-size="8" fill="rgba(255,92,72,.72)">12 sin leer</text>
         </g>
@@ -1230,7 +1357,7 @@ a.ct-val:hover{color:var(--lime)}
 <section class="band fam" id="familiar">
   <div class="wrap">
     <div class="sec-head rv">
-      <div class="sec-num">01 <b>/</b> 06</div>
+      <div class="sec-num">01 <b>/</b> 09</div>
       <div>
         <span class="tag">¿Te suena familiar?</span>
         <h2 class="h-lg">Tu negocio probablemente funciona así hoy.</h2>
@@ -1277,7 +1404,7 @@ a.ct-val:hover{color:var(--lime)}
 <section class="band cost" id="costo">
   <div class="wrap">
     <div class="sec-head rv">
-      <div class="sec-num">02 <b>/</b> 06</div>
+      <div class="sec-num">02 <b>/</b> 09</div>
       <div>
         <span class="tag">El costo invisible</span>
         <h2 class="h-lg">Estos problemas parecen pequeños. Hasta que los sumás.</h2>
@@ -1330,7 +1457,7 @@ a.ct-val:hover{color:var(--lime)}
 <section class="band modo" id="como-funciona">
   <div class="wrap">
     <div class="sec-head rv">
-      <div class="sec-num">03 <b>/</b> 06</div>
+      <div class="sec-num">03 <b>/</b> 09</div>
       <div>
         <span class="tag">Cómo funciona</span>
         <h2 class="h-lg">No todo necesita Inteligencia Artificial.</h2>
@@ -1453,8 +1580,8 @@ a.ct-val:hover{color:var(--lime)}
     <div class="modo-verdict rv">
       <p>No usamos IA porque suena bien. Usamos <em>la solución adecuada</em>.
         <small>Muchas veces la respuesta correcta es un workflow simple que funciona todos los días, no un modelo que impresiona en la demo.</small></p>
-      <a href="#diagnostico" class="btn btn-1" data-book>Agendá tu llamada inicial
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m0 0-5-5m5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://wa.me/5493512528373?text=Hola%2C%20vi%20la%20web%20de%20Metteoro%20y%20quiero%20contarte%20sobre%20un%20proceso%20que%20quiero%20ordenar." class="btn btn-1" target="_blank" rel="noopener" data-book>Escribime por WhatsApp
+        <svg class="wa-btn" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
     </div>
   </div>
 </section>
@@ -1462,7 +1589,7 @@ a.ct-val:hover{color:var(--lime)}
 <section class="band areas" id="casos">
   <div class="wrap">
     <div class="sec-head rv">
-      <div class="sec-num">04 <b>/</b> 06</div>
+      <div class="sec-num">04 <b>/</b> 09</div>
       <div>
         <span class="tag">Qué ordenamos</span>
         <h2 class="h-lg">Los recorridos que más se atascan.</h2>
@@ -1515,6 +1642,43 @@ a.ct-val:hover{color:var(--lime)}
   </div>
 </section>
 <div class="hair"></div>
+
+<section class="band aud" id="para-quien">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">05 <b>/</b> 09</div>
+      <div>
+        <span class="tag">Para quién</span>
+        <h2 class="h-lg">¿Esto es para vos?</h2>
+        <p class="lead">Trabajo principalmente con PyMEs y equipos chicos. También con profesionales independientes y áreas puntuales de organizaciones más grandes que quieren ordenar un proceso sin embarcarse en un proyecto enorme.</p>
+      </div>
+    </div>
+
+    <div class="aud-grid stg rv">
+      <article class="aud-card featured">
+        <span class="aud-label">Principal</span>
+        <h3>PyMEs y equipos chicos</h3>
+        <p>Negocios donde varias personas atienden consultas, venden o coordinan tareas, y nadie tiene tiempo de armar un sistema desde cero.</p>
+      </article>
+      <article class="aud-card">
+        <span class="aud-label">Independientes</span>
+        <h3>Profesionales solos</h3>
+        <p>Para quien pierde horas respondiendo lo mismo, coordinando turnos o haciendo seguimiento a mano entre una tarea y otra.</p>
+      </article>
+      <article class="aud-card">
+        <span class="aud-label">Equipos grandes</span>
+        <h3>Áreas dentro de empresas</h3>
+        <p>Para un proceso puntual que necesita orden, trazabilidad y menos trabajo manual, sin frenar al resto de la organización.</p>
+      </article>
+    </div>
+
+    <div class="fit-note rv">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      <span><strong>Mejor si…</strong> el trabajo se repite todas las semanas, hay más de una persona involucrada y ya existe una forma de trabajar que se puede ordenar. <strong>No es para vos</strong> si buscás resultados mágicos sin seguimiento ni participación de tu equipo.</span>
+    </div>
+  </div>
+</section>
+<div class="hair"></div>
 <section class="band proc" id="proceso">
   <div class="proc-bg" aria-hidden="true">
     <svg viewBox="0 0 1440 420" preserveAspectRatio="none">
@@ -1557,7 +1721,7 @@ a.ct-val:hover{color:var(--lime)}
 
   <div class="wrap">
     <div class="sec-head rv">
-      <div class="sec-num">05 <b>/</b> 06</div>
+      <div class="sec-num">06 <b>/</b> 09</div>
       <div>
         <span class="tag">Cómo arrancamos</span>
         <h2 class="h-lg">Cuatro pasos. Sin proyectos eternos.</h2>
@@ -1602,9 +1766,73 @@ a.ct-val:hover{color:var(--lime)}
     </div>
 
     <div class="cta-inline rv">
-      <a href="#diagnostico" class="btn btn-1" data-book>Agendá tu llamada inicial
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m0 0-5-5m5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://wa.me/5493512528373?text=Hola%2C%20vi%20la%20web%20de%20Metteoro%20y%20quiero%20contarte%20sobre%20un%20proceso%20que%20quiero%20ordenar." class="btn btn-1" target="_blank" rel="noopener" data-book>Escribime por WhatsApp
+        <svg class="wa-btn" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
       <span class="cta-note">Empezamos por el paso 1 · 30 min · sin costo</span>
+    </div>
+  </div>
+</section>
+<div class="hair"></div>
+
+<section class="band demo" id="demo">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">07 <b>/</b> 09</div>
+      <div>
+        <span class="tag">Demo interactiva</span>
+        <h2 class="h-lg">Mirá cómo se ordena una consulta, paso a paso.</h2>
+        <p class="lead">Demo 1 es un recorrido interactivo de siete escenas: muestra cómo se vería un sistema simple para que ninguna consulta quede sin dueño. Qué entra, qué decide el sistema, qué decide una persona y cómo se mantiene.</p>
+      </div>
+    </div>
+
+    <div class="demo-teaser rv">
+      <div class="demo-copy">
+        <div class="demo-badges">
+          <span class="demo-badge lime">Demo interactiva</span>
+          <span class="demo-badge">7 escenas</span>
+          <span class="demo-badge">Paso a paso</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-1" href="caso.html">Ver la demo paso a paso
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m0 0-5-5m5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <p class="demo-note">Sin video: la recorrés vos, a tu ritmo, escena por escena. Incluye las reglas que usa la demo y qué queda afuera.</p>
+      </div>
+
+      <div class="demo-preview" aria-hidden="true">
+        <div class="dp-top"><span>Demo 1 · recorrido interactivo</span><span class="dp-count">7 escenas</span></div>
+        <div class="dp-step active"><span class="dp-n">1</span><span>Las consultas no esperan</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="dp-step"><span class="dp-n">2</span><span>Cada consulta en un solo lugar</span></div>
+        <div class="dp-step"><span class="dp-n">3</span><span>Reglas claras, siempre iguales</span></div>
+        <div class="dp-step"><span class="dp-n">4</span><span>Lo delicado lo ve una persona</span></div>
+        <div class="dp-step"><span class="dp-n">5</span><span>La persona responde, el sistema ordena</span></div>
+        <div class="dp-bar"><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="hair"></div>
+
+<section class="band about" id="sobre-mi">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">08 <b>/</b> 09</div>
+      <div>
+        <span class="tag">Quién está detrás</span>
+        <h2 class="h-lg">METTEORO es un proyecto chico, con trato directo.</h2>
+      </div>
+    </div>
+
+    <div class="about-grid rv">
+      <div class="about-mark" aria-hidden="true">
+        <span>M</span>
+        <i>METTEORO · Córdoba</i>
+      </div>
+      <div class="about-copy">
+        <p class="about-meta">Córdoba, Argentina · Trabajo online</p>
+        <p>Detrás estoy yo, Matteo. Ayudo a negocios y equipos a sacar de en medio las tareas que se repiten para dejar más tiempo para lo que sí necesita criterio humano.</p>
+        <p>No tengo un equipo de ventas ni un call center: hablás conmigo. Si tu proceso no conviene automatizar, te lo digo de entrada.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1612,7 +1840,7 @@ a.ct-val:hover{color:var(--lime)}
 <section class="band faq" id="faq">
   <div class="wrap">
     <div class="sec-head rv">
-      <div class="sec-num">06 <b>/</b> 06</div>
+      <div class="sec-num">09 <b>/</b> 09</div>
       <div>
         <span class="tag">Preguntas frecuentes</span>
         <h2 class="h-lg">Las dudas reales antes de empezar.</h2>
@@ -1680,7 +1908,7 @@ a.ct-val:hover{color:var(--lime)}
         <div class="faq-a" id="faq-a4" role="region">
           <div class="faq-a-in">
             <span class="faq-verdict">No — un sistema</span>
-            <p>El chatbot es una herramienta, no la solución. Lo que diseñamos es el recorrido completo: registrar lo que entra, responder lo simple, avisar lo que necesita una persona y seguir cada caso. La IA aparece solo donde aporta; muchas veces un flujo simple resuelve más y se rompe menos.</p>
+            <p>El chatbot es una herramienta, no la solución. Lo que diseñamos es el recorrido completo: registrar lo que entra, responder lo simple, avisar lo que necesita una persona y seguir cada caso. La IA aparece solo donde aporta; muchas veces un flujo simple resuelve más y se rompe menos. El recorrido completo se ve en la <a class="inline-link" href="caso.html">demo interactiva</a>.</p>
           </div>
         </div>
       </div>
@@ -1720,14 +1948,14 @@ a.ct-val:hover{color:var(--lime)}
         <h3 class="faq-h">
           <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a7">
             <span class="faq-n">07</span>
-            <span class="faq-t">¿Tienen casos para mostrar?</span>
+            <span class="faq-t">¿Tienen clientes o resultados para mostrar?</span>
             <span class="faq-ic" aria-hidden="true"><i></i></span>
           </button>
         </h3>
         <div class="faq-a" id="faq-a7" role="region">
           <div class="faq-a-in">
             <span class="faq-verdict">Todavía no — y no inventamos</span>
-            <p>Preferimos no publicar métricas ni testimonios que no existan. Lo que sí podemos hacer es mostrarte, sobre tu operación real, dónde está el tiempo perdido: ese es el trabajo del diagnóstico.</p>
+            <p>Preferimos no publicar métricas ni testimonios que no existan. Lo que sí podés ver hoy es una <a class="inline-link" href="caso.html">demo interactiva</a> de punta a punta: siete escenas que muestran cómo se ordena una consulta, con reglas y límites explícitos. Y sobre tu operación real, el diagnóstico muestra dónde está el tiempo perdido.</p>
           </div>
         </div>
       </div>
@@ -1749,7 +1977,7 @@ a.ct-val:hover{color:var(--lime)}
       </div>
     </div>
 
-    <p class="faq-note rv">¿Te quedó una duda que no está acá? <a href="#diagnostico" data-book>Escribinos y la respondemos</a></p>
+    <p class="faq-note rv">¿Te quedó una duda que no está acá? <a href="https://wa.me/5493512528373?text=Hola%2C%20vi%20la%20web%20de%20Metteoro%20y%20quiero%20contarte%20sobre%20un%20proceso%20que%20quiero%20ordenar." target="_blank" rel="noopener" data-book>Escribime por WhatsApp y te respondo</a></p>
   </div>
 </section>
 <div class="hair"></div>
@@ -1766,19 +1994,12 @@ a.ct-val:hover{color:var(--lime)}
 
     <div class="ct-grid">
       <div class="ct-side">
-        <div class="ct-card">
-          <span class="ct-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7M3 7l9 6 9-6"/></svg></span>
+        <div class="ct-card ct-card-wpp">
+          <span class="ct-ico"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>
           <span class="ct-txt">
-            <span class="ct-lbl">Email</span>
-            <a class="ct-val" href="mailto:metteoro.contacto@gmail.com">metteoro.contacto@gmail.com</a>
-          </span>
-        </div>
-        <div class="ct-card">
-          <span class="ct-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 0-3.2 6.9L21 20l-1-3.3A8.9 8.9 0 0 0 21 12Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg></span>
-          <span class="ct-txt">
-            <span class="ct-lbl">WhatsApp</span>
-            <a class="ct-val" href="https://wa.me/5493512528373" target="_blank" rel="noopener">+54 9 351 252 8373</a>
-            <span class="ct-sub">Te comunicas con Matteo.</span>
+            <span class="ct-lbl">WhatsApp · único canal</span>
+            <a class="ct-val" href="https://wa.me/5493512528373?text=Hola%2C%20vi%20la%20web%20de%20Metteoro%20y%20quiero%20contarte%20sobre%20un%20proceso%20que%20quiero%20ordenar." target="_blank" rel="noopener">+54 9 351 252 8373</a>
+            <span class="ct-sub">Te comunicás directo con Matteo.</span>
           </span>
         </div>
         <div class="ct-card">
@@ -1791,49 +2012,14 @@ a.ct-val:hover{color:var(--lime)}
         <p class="ct-remote">Trabajamos de forma <b>remota</b> con clientes de todo el país.</p>
       </div>
 
-      <form class="dform" id="dform" novalidate>
-        <div class="dform-body">
-          <div class="dform-grid">
-            <div class="fld">
-              <label for="f-nombre">Nombre <i>*</i></label>
-              <input type="text" id="f-nombre" name="nombre" autocomplete="name" placeholder="Cómo te llamás">
-              <span class="fld-err">Completá tu nombre</span>
-            </div>
-            <div class="fld">
-              <label for="f-empresa">Empresa</label>
-              <input type="text" id="f-empresa" name="empresa" autocomplete="organization" placeholder="Nombre del negocio">
-              <span class="fld-err"></span>
-            </div>
-            <div class="fld wide">
-              <label for="f-email">Email <i>*</i></label>
-              <input type="email" id="f-email" name="email" autocomplete="email" placeholder="tu@empresa.com">
-              <span class="fld-err">Revisá el email: falta el @ o el dominio</span>
-            </div>
-            <div class="fld wide">
-              <label for="f-mensaje">Mensaje <i>*</i></label>
-              <textarea id="f-mensaje" name="mensaje" placeholder="Contanos cómo funciona tu operación hoy y qué te está costando tiempo."></textarea>
-              <span class="fld-err">Contanos brevemente tu situación</span>
-            </div>
-          </div>
-                    <div class="hp-wrap" aria-hidden="true">
-            <label for="f-website" style="position:absolute;left:-9999px;">No completar</label>
-            <input type="text" id="f-website" name="website" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
-          </div>
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAFY1TUMKCdmEd6Dv" data-theme="dark" data-appearance="interaction-only" data-language="es" style="margin:6px 0 2px;"></div>
-<div class="dform-foot">
-            <p class="dform-note">Respondemos en menos de 24hs hábiles.</p>
-            <button type="submit" class="btn btn-1">Enviar mensaje
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m0 0-5-5m5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          </div>
-        </div>
-        <div class="dform-ok" role="status" aria-live="polite">
-          <div class="ok-mk"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></div>
-          <h3>Listo, <span id="ok-nombre">gracias</span>.</h3>
-          <p>Recibimos tu mensaje. Te escribimos a <b id="ok-email">tu email</b> para coordinar la llamada inicial de 30 minutos — sin costo.</p>
-          <p class="ok-recap">Mientras tanto no tenés que preparar nada.<br>La reunión arranca mirando cómo trabajás hoy.</p>
-          <p class="ok-wpp">¿Preferís coordinarlo ya? <a href="https://wa.me/5493512528373" target="_blank" rel="noopener">Escribinos por WhatsApp</a></p>
-        </div>
-      </form>
+      <div class="wpp-box">
+        <span class="wpp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>
+        <h3>Hablemos por WhatsApp</h3>
+        <p>Contame cómo funciona tu operación hoy y qué te está costando tiempo. Coordinamos una llamada inicial de 30 minutos, sin costo y sin compromiso.</p>
+        <a class="btn btn-1" href="https://wa.me/5493512528373?text=Hola%2C%20vi%20la%20web%20de%20Metteoro%20y%20quiero%20contarte%20sobre%20un%20proceso%20que%20quiero%20ordenar." target="_blank" rel="noopener">Escribime por WhatsApp
+          <svg class="wa-btn" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+        <p class="wpp-note">Sin formularios ni intermediarios: te leo y respondo yo.</p>
+      </div>
     </div>
 
     <p class="final-meta">De la llamada salís sabiendo si hay oportunidad y cuál sería el próximo paso — la implementes con nosotros o no</p>
@@ -1871,11 +2057,21 @@ a.ct-val:hover{color:var(--lime)}
       </div>
 
       <div class="foot-col">
+        <h4>Explorar</h4>
+        <ul>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#casos">Qué ordenamos</a></li>
+          <li><a href="#para-quien">Para quién</a></li>
+          <li><a href="caso.html">Demo interactiva</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
         <h4>Contacto</h4>
         <ul>
-          <li><a href="mailto:metteoro.contacto@gmail.com">Email</a></li>
-          <li><a href="https://wa.me/5493512528373" target="_blank" rel="noopener">WhatsApp</a></li>
-          <li><a href="#diagnostico">Ubicación</a></li>
+          <li><a href="https://wa.me/5493512528373?text=Hola%2C%20vi%20la%20web%20de%20Metteoro%20y%20quiero%20contarte%20sobre%20un%20proceso%20que%20quiero%20ordenar." target="_blank" rel="noopener">Escribime por WhatsApp</a></li>
+          <li>Córdoba, Argentina</li>
         </ul>
       </div>
 
@@ -1896,17 +2092,17 @@ a.ct-val:hover{color:var(--lime)}
 </footer>
 
 <div class="dock" id="dock">
-  <a href="#diagnostico" class="btn btn-1" data-book>Agendá tu llamada inicial
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m0 0-5-5m5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a href="https://wa.me/5493512528373?text=Hola%2C%20vi%20la%20web%20de%20Metteoro%20y%20quiero%20contarte%20sobre%20un%20proceso%20que%20quiero%20ordenar." class="btn btn-1" target="_blank" rel="noopener" data-book>Escribime por WhatsApp
+    <svg class="wa-btn" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 </div>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 /* ============================================================
    1. Punto único de configuración del CTA
-   Pegá acá tu link de agenda (Calendly / Cal.com / WhatsApp / mailto).
-   Si queda vacío, todos los CTA bajan al bloque de diagnóstico.
+   Único canal de contacto: WhatsApp. Cambiá acá el link/número si hace falta.
+   Los CTA marcan data-book y wireBooking los apunta a este link.
    ============================================================ */
-const BOOKING_URL = '';
+const BOOKING_URL = 'https://wa.me/5493512528373?text=Hola%2C%20vi%20la%20web%20de%20Metteoro%20y%20quiero%20contarte%20sobre%20un%20proceso%20que%20quiero%20ordenar.';
 
 (function wireBooking(){
   if(!BOOKING_URL) return;
@@ -1984,86 +2180,7 @@ const BOOKING_URL = '';
   document.querySelectorAll('[data-count]').forEach(el=>io.observe(el));
 })();
 
-/* 7. Formulario de diagnóstico
-   Sin backend: valida, muestra confirmación y guarda el envío.
-   Envío directo al workflow n8n (METTEORO_Web_Contacto_v1): persiste en Data Table, avisa por Telegram y manda copia por email. Anti-spam: Turnstile + honeypot + límite de 2 envíos por email en 24h. */
-const FORM_ENDPOINT = 'https://n8n.metteoro.com.ar/webhook/metteoro-contacto'; // Webhook propio (n8n) - reemplaza a Formspree; anti-spam: Turnstile + honeypot + limite de envios
-
-(function diagForm(){
-  const form=document.getElementById('dform');
-  if(!form)return;
-  const F=id=>form.querySelector(id);
-  const rules=[
-    {el:F('#f-nombre'),ok:v=>v.trim().length>=2},
-    {el:F('#f-email'),ok:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())},
-    {el:F('#f-mensaje'),ok:v=>v.trim().length>=8}
-  ];
-  const mark=r=>{
-    const box=r.el.closest('.fld');
-    const good=r.ok(r.el.value);
-    box.classList.toggle('bad',!good);
-    r.el.setAttribute('aria-invalid',String(!good));
-    return good;
-  };
-  rules.forEach(r=>{
-    r.el.addEventListener('input',()=>{
-      if(r.el.closest('.fld').classList.contains('bad'))mark(r);
-    });
-    r.el.addEventListener('blur',()=>{if(r.el.value.trim())mark(r)});
-  });
-
-  form.addEventListener('submit',async ev=>{
-    ev.preventDefault();
-    let first=null;
-    rules.forEach(r=>{if(!mark(r)&&!first)first=r.el});
-    if(first){
-      first.focus();
-      first.scrollIntoView({block:'center',behavior:
-        matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-      return;
-    }
-    const data=Object.fromEntries(new FormData(form).entries());
-    let failMsg = 'No se pudo enviar el mensaje. Probá de nuevo en unos segundos.';
-    const btn=form.querySelector('button[type=submit]');
-    btn.disabled=true;btn.style.opacity='.6';
-
-    if (FORM_ENDPOINT) {
-  try {
-    const response = await fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify(data)
-    });
-
-    if (!response.ok) {
-      failMsg = (response.status === 409 || response.status === 429)
-        ? 'Ya registramos tu mensaje o llegaste al límite de envíos por hoy. Si es urgente, escribinos por WhatsApp.'
-        : (response.status === 403
-          ? 'La verificación de seguridad falló. Recargá la página y probá de nuevo.'
-          : failMsg);
-      const tk = form.querySelector('input[name="cf-turnstile-response"]');
-      if (tk) { tk.value = ''; }
-      throw new Error('error del servidor: ' + response.status);
-    }
-  } catch (error) {
-    console.error('No se pudo enviar el formulario:', error);
-    btn.disabled = false;
-    btn.style.opacity = '';
-    alert(failMsg);
-    return;
-  }
-}
-
-    F('#ok-nombre').textContent=(data.nombre||'').trim().split(' ')[0]||'gracias';
-    F('#ok-email').textContent=(data.email||'').trim();
-    form.classList.add('sent');
-    form.scrollIntoView({block:'center',behavior:
-      matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-  });
-})();
+/* 7. Formulario desactivado: el único canal de contacto es WhatsApp */
 
 /* 8. FAQ — acordeón con transición suave (una respuesta abierta a la vez) */
 (function faq(){
@@ -2122,13 +2239,6 @@ const FORM_ENDPOINT = 'https://n8n.metteoro.com.ar/webhook/metteoro-contacto'; /
       const y=t.getBoundingClientRect().top+scrollY-84;
       const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
       scrollTo({top:y,behavior:reduce?'auto':'smooth'});
-      /* si el CTA lleva al diagnóstico, dejamos el cursor listo en el formulario */
-      if(id==='#diagnostico'&&a.hasAttribute('data-book')){
-        const first=document.getElementById('f-nombre'),f=document.getElementById('dform');
-        if(first&&f&&!f.classList.contains('sent')){
-          setTimeout(()=>first.focus({preventScroll:true}),reduce?0:820);
-        }
-      }
     });
   });
 })();

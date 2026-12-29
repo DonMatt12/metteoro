@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo 1: cómo se ordenan las consultas — METTEORO</title>
+  <meta name="description" content="Demo interactiva de METTEORO: en siete escenas, cómo se ordena una consulta que entra por WhatsApp, correo o web hasta que alguien la responde.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="canonical" href="https://metteoro.com.ar/caso.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="METTEORO">
+  <meta property="og:title" content="Demo 1: cómo se ordenan las consultas — METTEORO">
+  <meta property="og:description" content="Demo interactiva de METTEORO: en siete escenas, cómo se ordena una consulta que entra por WhatsApp, correo o web hasta que alguien la responde.">
+  <meta property="og:url" content="https://metteoro.com.ar/caso.html">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:image" content="https://metteoro.com.ar/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="METTEORO — Demo interactiva">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Demo 1: cómo se ordenan las consultas — METTEORO">
+  <meta name="twitter:description" content="Siete escenas que muestran cómo se ordena una consulta, con reglas y límites explícitos.">
+  <meta name="twitter:image" content="https://metteoro.com.ar/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 11h5M10 15h5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-system" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="METTEORO, inicio">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.1" stroke-linejoin="miter" stroke-miterlimit="8"><path d="M12.25 3.57 7.15 10.53 3.28 10.42 10.95 15.9 11.19 13.94 8.75 12.02 12.45 7.39Z"/><path d="M11.75 20.43 16.85 13.47 20.72 13.58 13.05 8.1 12.81 10.06 15.25 11.98 11.55 16.61Z"/></g></svg></span>
+      <span><strong>METTEORO</strong></span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones principales">
+      <a href="index.html#como-funciona">Cómo funciona</a>
+      <a href="index.html#casos">Qué ordenamos</a>
+      <a href="index.html#para-quien">Para quién</a>
+      <a href="index.html#proceso">Cómo arrancamos</a>
+      <a href="caso.html" aria-current="page">Demo</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://wa.me/5493512528373?text=Hola%2C%20vi%20la%20demo%20de%20Metteoro%20y%20quiero%20contarte%20sobre%20un%20proceso%20que%20quiero%20ordenar." target="_blank" rel="noopener">
+      <svg class="icon icon-wa" aria-hidden="true"><use href="#i-whatsapp"/></svg> Escribime por WhatsApp
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="case-hero">
+    <div class="wrap">
+      <a class="back-link" href="index.html"><svg class="icon" aria-hidden="true" style="width:15px;height:15px"><use href="#i-arrow-left"/></svg> Volver al inicio</a>
+      <div class="case-hero-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Demo 1 · recorrido interactivo</p>
+          <h1>Cómo se ordenan las consultas de esta demo.</h1>
+          <p class="hero-lead">Este recorrido muestra, en siete escenas, cómo se vería un sistema simple para que ninguna consulta quede sin dueño. No es un video ni una promesa de resultados: es el proceso explicado paso a paso.</p>
+          <div class="badge-row">
+            <span class="badge lime">Demo interactiva</span>
+            <span class="badge">7 escenas</span>
+            <span class="badge">Paso a paso</span>
+          </div>
+        </div>
+        <aside class="case-glance" aria-label="Idea central de la demo">
+          <span class="glance-label">La idea en una frase</span>
+          <blockquote>«El sistema ordena y revisa, y puede responder y decidir. O puede hacerlo la persona.»</blockquote>
+          <p>Esta demo de METTEORO muestra una parte del método. Cada negocio define hasta dónde decide el sistema y en qué puntos decide una persona.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section story-section" id="historia" aria-labelledby="historia-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> La demo en escenas</p>
+          <h2 id="historia-title">Demo 1</h2>
+        </div>
+        <p class="lead">Cada escena muestra una parte del proceso. Podés avanzar a tu ritmo, pausar o volver atrás. Si preferís, se reproduce sola mientras la tenés en pantalla.</p>
+      </div>
+
+      <div class="story-grid">
+        <div class="story-card" id="storyPlayer">
+          <div class="story-top">
+            <span class="story-badge"><span class="dot" aria-hidden="true"></span> Demo 1 · consultas por WhatsApp, correo y web</span>
+            <span class="story-fiction">7 escenas</span>
+          </div>
+
+          <div class="story-stage" id="storyStage">
+            <!-- Escena 1 -->
+            <div class="scene is-active" data-scene="1" role="group" aria-roledescription="escena" aria-label="Escena 1 de 7: Las consultas no esperan">
+              <div class="scene-fill">
+                <div class="scene-clock" aria-hidden="true"><span class="clock-time">23:14</span><span class="clock-label">Nadie en línea</span></div>
+                <div class="bubble bubble-1"><span class="bubble-source">WhatsApp · 23:14</span>Hola, ¿abren el sábado?</div>
+                <div class="bubble bubble-2"><span class="bubble-source">Correo · 23:26</span>Necesito presupuesto para un evento de 12 personas.</div>
+                <div class="bubble bubble-3"><span class="bubble-source">Formulario web · 23:41</span>Quiero reservar para el sábado a la noche.</div>
+                <span class="scene-footnote">Demo interactiva</span>
+              </div>
+            </div>
+
+            <!-- Escena 2 -->
+            <div class="scene" data-scene="2" role="group" aria-roledescription="escena" aria-label="Escena 2 de 7: Cada consulta en un solo lugar">
+              <div class="scene-fill scene-chaos">
+                <div class="chaos-wrap">
+                  <span class="chaos-mark" aria-hidden="true">?</span>
+                  <div class="chaos-item"><strong>WhatsApp · 23:14</strong><span>«¿Abren el sábado?»</span></div>
+                  <div class="chaos-item"><strong>Correo · 23:26</strong><span>«Presupuesto evento (12 personas)»</span></div>
+                  <div class="chaos-item"><strong>Web · 23:41</strong><span>«Reserva sábado a la noche»</span></div>
+                  <div class="chaos-item"><strong>Bandeja única</strong><span>Canal, hora, texto y responsable</span></div>
+                </div>
+                <span class="chaos-q">Antes: tres lugares, una planilla, cero dueño</span>
+                <span class="scene-footnote">Demo interactiva</span>
+              </div>
+            </div>
+
+            <!-- Escena 3 -->
+            <div class="scene" data-scene="3" role="group" aria-roledescription="escena" aria-label="Escena 3 de 7: Reglas claras, siempre iguales">
+              <div class="scene-fill scene-rules">
+                <div class="rule-column rule-red">
+                  <span class="rule-chip">Prioridad P0</span>
+                  <h4>Si es delicado, va a la persona</h4>
+                  <p>Reclamos, salud, plata o algo que no encaja: no lo toca el sistema.</p>
+                </div>
+                <div class="rule-column rule-amber">
+                  <span class="rule-chip">Prioridad P1</span>
+                  <h4>Fecha cerca o grupo grande</h4>
+                  <p>Reserva para hoy o mañana, o evento de 8 personas o más: revisa la dueña.</p>
+                </div>
+                <div class="rule-column rule-lime">
+                  <span class="rule-chip">Prioridad P2</span>
+                  <h4>Consulta común</h4>
+                  <p>Pregunta general: ordena la bandeja y responde el equipo con un mensaje modelo.</p>
+                </div>
+                <span class="scene-footnote">Demo interactiva</span>
+              </div>
+            </div>
+
+            <!-- Escena 4 -->
+            <div class="scene" data-scene="4" role="group" aria-roledescription="escena" aria-label="Escena 4 de 7: Lo delicado lo ve una persona">
+              <div class="scene-fill scene-cardflow">
+                <div class="triage-card">
+                  <div class="triage-head"><span class="triage-tag">P0 · Persona</span><span class="triage-id">Caso #0042</span></div>
+                  <div class="triage-rows">
+                    <div class="triage-row"><span>Canal</span><strong>WhatsApp</strong></div>
+                    <div class="triage-row"><span>Motivo</span><strong class="hl-amber">Reclamo · tema de salud</strong></div>
+                    <div class="triage-row"><span>Decisión</span><strong class="hl-lime">No responde el sistema</strong></div>
+                    <div class="triage-row"><span>Responsable</span><strong>Dueña · revisa y contesta</strong></div>
+                  </div>
+                </div>
+                <div class="triage-side" aria-hidden="true">
+                  <div class="queue-mini"><span>P0 · Reclamo sensible</span><em>Va a la bandeja de la dueña</em></div>
+                  <div class="queue-mini"><span>P1 · Evento para 12</span><em>Espera revisión y presupuesto</em></div>
+                  <div class="queue-mini"><span>P2 · Consulta general</span><em>Responde el equipo</em></div>
+                </div>
+                <span class="scene-footnote">Demo interactiva</span>
+              </div>
+            </div>
+
+            <!-- Escena 5 -->
+            <div class="scene" data-scene="5" role="group" aria-roledescription="escena" aria-label="Escena 5 de 7: La persona responde, el sistema ordena">
+              <div class="scene-fill scene-human">
+                <div class="split-card">
+                  <span class="split-icon" aria-hidden="true"><svg class="icon"><use href="#i-system"/></svg></span>
+                  <h4>El sistema</h4>
+                  <ul>
+                    <li>Registra cada consulta</li>
+                    <li>Aplica reglas escritas</li>
+                    <li>Avisa y recuerda</li>
+                    <li>No inventa respuestas</li>
+                  </ul>
+                </div>
+                <span class="scene-arrow" aria-hidden="true">+</span>
+                <div class="split-card human">
+                  <span class="split-icon" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span>
+                  <h4>La persona</h4>
+                  <ul>
+                    <li>Lee y entiende</li>
+                    <li>Decide qué responder</li>
+                    <li>Reserva o cotiza</li>
+                    <li>Asume lo delicado</li>
+                  </ul>
+                </div>
+                <span class="scene-tag">En esta demo, el sistema ordena y avisa; la persona responde</span>
+                <span class="scene-footnote">Demo interactiva</span>
+              </div>
+            </div>
+
+            <!-- Escena 6 -->
+            <div class="scene" data-scene="6" role="group" aria-roledescription="escena" aria-label="Escena 6 de 7: Los detalles que evitan errores">
+              <div class="scene-fill scene-details">
+                <div class="detail-panel">
+                  <span class="panel-label">Consulta repetida</span>
+                  <div class="dup-row">
+                    <div class="msg-mini">Hola, ¿abren el sábado?</div>
+                    <div class="msg-mini ghost">Hola, ¿abren el sábado?</div>
+                  </div>
+                  <span class="result-pill">Ya existe: se ignora el duplicado</span>
+                  <p class="panel-copy">Mismo teléfono y mismo texto en menos de una hora: no se crea otro caso.</p>
+                </div>
+                <div class="detail-panel">
+                  <span class="panel-label">Fuera de horario</span>
+                  <div class="time-row">
+                    <span class="time-chip">23:41</span><span class="mini-arrow" aria-hidden="true">→</span><span class="time-chip lime">Mañana 09:00</span>
+                  </div>
+                  <span class="result-pill">Se registra ahora, se avisa a horario</span>
+                  <p class="panel-copy">El recordatorio no suena de madrugada: el vencimiento se calcula dentro del horario de atención.</p>
+                </div>
+                <span class="scene-footnote">Demo interactiva</span>
+              </div>
+            </div>
+
+            <!-- Escena 7 -->
+            <div class="scene" data-scene="7" role="group" aria-roledescription="escena" aria-label="Escena 7 de 7: Mantenimiento 24/7">
+              <div class="scene-fill scene-proof">
+                <div class="proof-main">
+                  <div class="proof-number">24<span>/7</span></div>
+                  <p>mantenimiento y revisión, todos los días</p>
+                </div>
+                <div class="proof-stats">
+                  <div class="proof-stat"><strong>Evalúa</strong><span>si algo falla, detecta qué pasó y por qué</span></div>
+                  <div class="proof-stat"><strong>Avisa</strong><span>a la persona responsable, en el momento</span></div>
+                  <div class="proof-stat"><strong>Repara</strong><span>con supervisión; cada cambio queda registrado</span></div>
+                </div>
+                <p class="proof-note">El sistema se vigila todos los días y a toda hora. Si algo falla, no se queda callado: lo evalúa, avisa a una persona y el arreglo se hace con supervisión. Así puede trabajar solo, de forma autónoma, sin quedar librado a sí mismo.</p>
+                <span class="scene-footnote">Demo interactiva</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-progress" role="tablist" aria-label="Escenas de la demo">
+            <button class="dot-btn is-active" type="button" data-goto="1" role="tab" aria-label="Ir a la escena 1" aria-selected="true"></button>
+            <button class="dot-btn" type="button" data-goto="2" role="tab" aria-label="Ir a la escena 2" aria-selected="false"></button>
+            <button class="dot-btn" type="button" data-goto="3" role="tab" aria-label="Ir a la escena 3" aria-selected="false"></button>
+            <button class="dot-btn" type="button" data-goto="4" role="tab" aria-label="Ir a la escena 4" aria-selected="false"></button>
+            <button class="dot-btn" type="button" data-goto="5" role="tab" aria-label="Ir a la escena 5" aria-selected="false"></button>
+            <button class="dot-btn" type="button" data-goto="6" role="tab" aria-label="Ir a la escena 6" aria-selected="false"></button>
+            <button class="dot-btn" type="button" data-goto="7" role="tab" aria-label="Ir a la escena 7" aria-selected="false"></button>
+          </div>
+
+          <div class="story-caption" aria-live="off">
+            <p class="caption-item is-active" data-caption="1"><strong>Son las once y media de la noche.</strong> Un negocio recibe consultas por tres canales distintos. Nadie está mirando el teléfono. Hasta acá, la historia de siempre.</p>
+            <p class="caption-item" data-caption="2">Lo primero no es automatizar: es ordenar. Las tres consultas caen en una sola bandeja con canal, hora, texto y un identificador. Ahora alguien puede ver todo el panorama.</p>
+            <p class="caption-item" data-caption="3">El sistema no adivina. Aplica reglas escritas y siempre iguales, en el mismo orden. Si algo es delicado, se marca para que lo vea una persona. <strong>En esta demo no responde, no reserva y no cobra.</strong></p>
+            <p class="caption-item" data-caption="4">Un reclamo sensible llega a la bandeja de la dueña, marcado como prioridad y con el contexto necesario. El sistema solo ordena y avisa: <strong>la respuesta la escribe una persona.</strong></p>
+            <p class="caption-item" data-caption="5">En esta demo, el sistema ordena, recuerda y muestra el estado de cada caso; la persona responde, cotiza y decide. En otros procesos, el sistema puede responder lo repetitivo y dejar la decisión a una persona.</p>
+            <p class="caption-item" data-caption="6">Dos reglas chicas evitan grandes dolores: un mensaje repetido no se convierte en dos tareas, y un aviso que llega a las once de la noche espera a que abra el negocio.</p>
+            <p class="caption-item" data-caption="7">Un sistema que trabaja todo el día necesita mantenimiento. Si algo falla, se evalúa, se avisa a una persona y se repara con supervisión. <strong>Así funciona solo sin quedar librado a sí mismo.</strong></p>
+          </div>
+
+          <div class="story-controls">
+            <div class="ctrl-group">
+              <button class="btn btn-ghost btn-sm" type="button" id="prevBtn" aria-label="Escena anterior"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> Anterior</button>
+              <button class="btn btn-primary btn-sm" type="button" id="playBtn" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg> <span class="play-label">Pausar</span></button>
+              <button class="btn btn-ghost btn-sm" type="button" id="nextBtn" aria-label="Escena siguiente">Siguiente <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+            <div class="ctrl-group">
+              <button class="btn btn-ghost btn-sm" type="button" id="replayBtn"><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg> Reiniciar</button>
+            </div>
+          </div>
+          <p class="sr-only" id="storyLive" aria-live="polite">Escena 1 de 7</p>
+        </div>
+
+        <aside class="story-side" aria-label="Índice de escenas y aclaraciones">
+          <div class="side-card">
+            <div class="side-head"><p class="kicker">Recorrido</p><span class="side-hint" id="sceneCounter" aria-hidden="true">1 / 7</span></div>
+            <ol class="scene-list">
+              <li><button class="scene-link is-active" type="button" data-goto="1"><span class="n">01</span><span><strong>Las consultas no esperan</strong><small>Tres mensajes, ningún responsable</small></span></button></li>
+              <li><button class="scene-link" type="button" data-goto="2"><span class="n">02</span><span><strong>Cada una en su lugar</strong><small>Una bandeja, un identificador</small></span></button></li>
+              <li><button class="scene-link" type="button" data-goto="3"><span class="n">03</span><span><strong>Reglas claras</strong><small>Lo delicado va a una persona</small></span></button></li>
+              <li><button class="scene-link" type="button" data-goto="4"><span class="n">04</span><span><strong>Lo delicado, a la persona</strong><small>La dueña revisa y decide</small></span></button></li>
+              <li><button class="scene-link" type="button" data-goto="5"><span class="n">05</span><span><strong>El sistema ordena y revisa; la persona responde</strong><small>Cada uno hace lo suyo</small></span></button></li>
+              <li><button class="scene-link" type="button" data-goto="6"><span class="n">06</span><span><strong>Duplicados y horarios</strong><small>Dos reglas que evitan errores</small></span></button></li>
+              <li><button class="scene-link" type="button" data-goto="7"><span class="n">07</span><span><strong>Mantenimiento 24/7</strong><small>Si algo falla, se evalúa, se avisa y se repara</small></span></button></li>
+            </ol>
+          </div>
+          <div class="side-note">
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+            <div><strong>Lo que esta demo no hace</strong><span>En esta demo nada se envía: no se conecta con WhatsApp real, no reserva turnos y no cobra. Muestra cómo se ordena y quién decide.</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section case-section-light" id="metodo">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> El método detrás</p>
+          <h2>Ordenar antes de automatizar.</h2>
+        </div>
+        <p class="lead">El recorrido se entiende mejor si mirás el orden: primero el proceso, después las reglas, después las pruebas y recién al final la conexión con las herramientas del negocio.</p>
+      </div>
+      <ol class="steps case-band">
+        <li class="step"><span class="step-number">01</span><h3>Ver qué pasa hoy</h3><p>Qué consultas llegan, por dónde entran, quién las contesta y dónde se quedan sin respuesta.</p></li>
+        <li class="step"><span class="step-number">02</span><h3>Escribir las reglas</h3><p>Qué se resuelve con reglas, qué tiene que mirar una persona y qué no conviene automatizar.</p></li>
+        <li class="step"><span class="step-number">03</span><h3>Probar antes de usar</h3><p>El sistema recibe mensajes de prueba parecidos a los reales: repetidos, fuera de horario, urgentes. Si algo falla, se corrige ahí y no en tu negocio.</p></li>
+        <li class="step"><span class="step-number">04</span><h3>Conectar y acompañar</h3><p>Cuando funciona, se conecta a tus canales de siempre (WhatsApp, correo, planillas) con permisos claros y una persona del equipo a cargo. Después se revisa y se ajusta.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="evidencia">
+    <div class="wrap">
+      <details class="rules-details">
+        <summary>Ver las reglas de prioridad que usa la demo</summary>
+        <div class="rules-body">
+          <p>Estas son las reglas que aplica la demo. En un negocio real se escriben con el dueño y el equipo antes de automatizar nada, y se revisan cuando cambia la forma de trabajar.</p>
+          <div class="table-scroll">
+            <table class="rules-table">
+              <thead>
+                <tr><th>Prioridad</th><th>Cuándo se aplica</th><th>Quién actúa</th><th>Qué hace el sistema</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="priority p0">P0</span></td><td>Reclamos, temas de salud o plata, enojos, o cualquier mensaje que no encaja en las reglas.</td><td><strong>La dueña o un responsable</strong></td><td>Lo marca urgente, lo asigna y avisa en el momento. No responde ni cotiza.</td></tr>
+                <tr><td><span class="priority p1">P1</span></td><td>Reserva para hoy o mañana, evento de 8 personas o más, o alguien que ya compró.</td><td><strong>La dueña</strong></td><td>Lo ordena, lo asigna y recuerda el vencimiento dentro del horario de atención.</td></tr>
+                <tr><td><span class="priority p2">P2</span></td><td>Consultas generales: horarios, disponibilidad, precios de lista.</td><td><strong>El equipo</strong></td><td>Lo ordena y propone el próximo paso. La respuesta la escribe una persona.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Reglas que se aplican siempre</strong></p>
+          <ul class="check-list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Cada consulta que entra recibe número de caso, canal, hora y responsable.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Las reglas se aplican siempre en el mismo orden: primero P0, después P1, después P2.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Duplicados: mismo teléfono y mismo texto dentro de 60 minutos → un solo caso; el segundo mensaje se suma al primero.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Fuera de horario: la consulta se registra al instante; los avisos y vencimientos se calculan dentro del horario de atención (ejemplo: 23:41 → aviso a las 09:00).</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>En P0 y P1 no responde el sistema; en P2 responde una persona del equipo con un mensaje modelo.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Cambios de regla: se hacen con el dueño y quedan por escrito.</span></li>
+          </ul>
+          <p>Las reglas no buscan adivinar: buscan que cada consulta tenga un dueño y un próximo paso.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contacto">
+    <div class="wrap">
+      <div class="contact-card">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Siguiente paso</p>
+        <h2>¿Ves algo parecido en tu negocio?</h2>
+        <p class="lead">Si tenés un proceso que se repite y querés ordenarlo, contame cómo funciona hoy. Vemos si es un buen caso para automatizar y qué haría falta, sin compromiso.</p>
+        <a class="btn btn-primary btn-lg" href="https://wa.me/5493512528373?text=Hola%2C%20vi%20la%20demo%20de%20Metteoro%20y%20quiero%20contarte%20sobre%20un%20proceso%20que%20quiero%20ordenar." target="_blank" rel="noopener">
+          <svg class="icon icon-wa" aria-hidden="true"><use href="#i-whatsapp"/></svg> Escribime por WhatsApp
+        </a>
+        <p class="contact-number">+54 9 351 252 8373 · respuesta personal</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.1" stroke-linejoin="miter" stroke-miterlimit="8"><path d="M12.25 3.57 7.15 10.53 3.28 10.42 10.95 15.9 11.19 13.94 8.75 12.02 12.45 7.39Z"/><path d="M11.75 20.43 16.85 13.47 20.72 13.58 13.05 8.1 12.81 10.06 15.25 11.98 11.55 16.61Z"/></g></svg></span>
+      <strong>METTEORO</strong>
+    </div>
+    <p>Automatización simple para ordenar el trabajo repetitivo.</p>
+    <nav aria-label="Enlaces del pie">
+      <a href="index.html">Inicio</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a>
+    </nav>
+  </div>
+</footer>
+<script src="script.js" defer></script>
+</body>
+</html>
